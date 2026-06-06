@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amna Rashid Usmani — Trainer & Development Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FDF9F4;
+    --clay: #C4785A;
+    --clay-light: #D9967C;
+    --clay-dark: #A85E42;
+    --forest: #3D5A47;
+    --forest-light: #527A60;
+    --ink: #1E1A17;
+    --ink-soft: #3A3430;
+    --muted: #8A7E76;
+    --border: #E8E0D6;
+    --section-gap: 120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250, 247, 242, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--clay); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--clay); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 60px;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(196,120,90,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.35s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--clay);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero-bio {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    max-width: 500px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.65s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--clay);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--clay-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--clay);
+    color: var(--clay);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--forest);
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 30% 50%, rgba(196,120,90,0.25) 0%, transparent 60%),
+      radial-gradient(circle at 80% 20%, rgba(250,247,242,0.05) 0%, transparent 40%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--cream) 0, var(--cream) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 24px 24px;
+  }
+
+  .hero-stat-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    width: 80%;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+  }
+
+  .hero-stat {
+    background: rgba(250,247,242,0.06);
+    border: 1px solid rgba(250,247,242,0.1);
+    padding: 32px 28px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .hero-stat:hover { background: rgba(250,247,242,0.1); }
+
+  .hero-stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero-stat-number span {
+    font-size: 1.8rem;
+    color: var(--clay-light);
+  }
+
+  .hero-stat-label {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.5);
+    line-height: 1.4;
+  }
+
+  .hero-location {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.4);
+  }
+
+  .hero-location::before {
+    content: '◉';
+    color: var(--clay-light);
+    font-size: 0.6rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: var(--section-gap) 60px; }
+
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 16px;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .section-heading em { font-style: italic; color: var(--clay); }
+
+  .section-subtext {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 64px;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--clay);
+    margin-bottom: 24px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-left { position: sticky; top: 120px; }
+
+  .about-credential {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-credential:first-child { border-top: 1px solid var(--border); }
+
+  .cred-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cred-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .cred-badge {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 4px 12px;
+    background: rgba(196,120,90,0.1);
+    color: var(--clay-dark);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    border-radius: 20px;
+  }
+
+  .about-right p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+
+  .about-right p:last-child { margin-bottom: 0; }
+
+  .highlight-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--forest);
+    border-left: 3px solid var(--clay);
+    padding-left: 24px;
+    margin: 40px 0;
+    line-height: 1.5;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--cream); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .service-card {
+    background: var(--warm-white);
+    padding: 48px 36px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--clay);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(30,26,23,0.08); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* ── EXPERIENCE / PROJECTS ── */
+  #projects {
+    background: var(--forest);
+    color: var(--cream);
+  }
+
+  #projects .section-heading { color: var(--cream); }
+  #projects .section-subtext { color: rgba(250,247,242,0.5); }
+  #projects .section-label { color: var(--clay-light); }
+  #projects .divider { background: var(--clay-light); }
+
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: rgba(250,247,242,0.15);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 64px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--clay);
+    border: 2px solid var(--forest);
+    box-shadow: 0 0 0 4px rgba(196,120,90,0.2);
+  }
+
+  .timeline-period {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay-light);
+    margin-bottom: 8px;
+  }
+
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .timeline-org {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: rgba(250,247,242,0.5);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .timeline-body {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(250,247,242,0.7);
+    max-width: 680px;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .tag {
+    padding: 5px 14px;
+    border: 1px solid rgba(250,247,242,0.15);
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: rgba(250,247,242,0.5);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--clay-light);
+    color: var(--clay-light);
+  }
+
+  /* org logos row */
+  .orgs-strip {
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(250,247,242,0.1);
+  }
+
+  .orgs-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.3);
+    margin-bottom: 28px;
+  }
+
+  .orgs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .org-pill {
+    padding: 8px 18px;
+    background: rgba(250,247,242,0.05);
+    border: 1px solid rgba(250,247,242,0.1);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: rgba(250,247,242,0.55);
+    letter-spacing: 0.04em;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .org-pill:hover {
+    background: rgba(196,120,90,0.12);
+    color: var(--clay-light);
+    border-color: rgba(196,120,90,0.25);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .testimonial-card {
+    padding: 40px 32px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    position: relative;
+    border-radius: 2px;
+  }
+
+  .testimonial-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--clay);
+    opacity: 0.25;
+    position: absolute;
+    top: 16px;
+    left: 28px;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--clay-light), var(--forest));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .author-role {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .testimonials-note {
+    margin-top: 48px;
+    padding: 24px 32px;
+    background: rgba(196,120,90,0.06);
+    border-left: 3px solid var(--clay);
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* ── BLOG ── */
+  #blog { background: var(--cream); border-top: 1px solid var(--border); }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 64px;
+  }
+
+  .blog-card {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  .blog-card:hover { transform: translateY(-4px); }
+
+  .blog-card-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .blog-card-image .blog-emoji {
+    font-size: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .blog-card-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(196,120,90,0.3) 0%, transparent 70%);
+  }
+
+  .blog-cat {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 10px;
+  }
+
+  .blog-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .blog-excerpt {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .blog-meta {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .blog-cta {
+    text-align: center;
+    margin-top: 52px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  #contact .section-heading { color: var(--cream); }
+  #contact .section-label { color: var(--clay-light); }
+  #contact .divider { background: var(--clay-light); margin: 0 auto 24px; }
+
+  .contact-intro {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(250,247,242,0.55);
+    max-width: 540px;
+    margin: 0 auto 56px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 720px;
+    margin: 0 auto 64px;
+  }
+
+  .contact-item {
+    padding: 36px 24px;
+    background: rgba(250,247,242,0.03);
+    border: 1px solid rgba(250,247,242,0.08);
+    transition: background 0.2s;
+  }
+
+  .contact-item:hover { background: rgba(250,247,242,0.06); }
+
+  .contact-item-icon { font-size: 1.4rem; margin-bottom: 12px; }
+
+  .contact-item-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.3);
+    margin-bottom: 8px;
+  }
+
+  .contact-item-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item-value:hover { color: var(--clay-light); }
+
+  .contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.4);
+  }
+
+  .form-input, .form-textarea {
+    background: rgba(250,247,242,0.05);
+    border: 1px solid rgba(250,247,242,0.1);
+    color: var(--cream);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--clay);
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: rgba(250,247,242,0.2);
+  }
+
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--clay);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+
+  .form-submit:hover { background: var(--clay-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(250,247,242,0.06);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(250,247,242,0.3);
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(250,247,242,0.2);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── HAMBURGER / MOBILE NAV ── */
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--ink);
+    transition: 0.3s;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 20px 32px; }
+    section { padding: 80px 32px; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 32px 48px; }
+    .hero-right { min-height: 360px; }
+    .hero-stat-grid { grid-template-columns: repeat(4, 1fr); max-width: 100%; width: 90%; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-left { position: static; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .blog-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 20px; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: flex; }
+    section { padding: 64px 20px; }
+    .hero-left { padding: 100px 20px 40px; }
+    .hero-stat-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Amna<span>.</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Experience</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#blog">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Trainer · Facilitator · L&D Specialist</p>
+    <h1 class="hero-name">Amna Rashid<br><em>Usmani</em></h1>
+    <p class="hero-title">Empowering people through learning, one room at a time.</p>
+    <p class="hero-bio">
+      Based in Karachi, I design and deliver transformative learning experiences across corporate, NGO, and university settings. With a background in English Literature & Linguistics and years of hands-on development work, I bridge the gap between knowledge and meaningful growth.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Let's Connect</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-number">200<span>+</span></div>
+        <div class="hero-stat-label">Welfare<br>Initiatives Led</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">10<span>+</span></div>
+        <div class="hero-stat-label">Partner<br>Organizations</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">3.96</div>
+        <div class="hero-stat-label">CGPA Summa<br>Cum Laude</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">10<span>+</span></div>
+        <div class="hero-stat-label">Years in<br>Development</div>
+      </div>
+    </div>
+    <div class="hero-location">Karachi, Pakistan</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-label">About</div>
+      <div class="divider"></div>
+      <h2 class="section-heading">Rooted in<br><em>purpose.</em></h2>
+
+      <div class="about-credential">
+        <span class="cred-label">Education</span>
+        <span class="cred-value">BS English Literature & Linguistics</span>
+        <span class="cred-badge">Summa Cum Laude · 3.96 CGPA</span>
+      </div>
+      <div class="about-credential">
+        <span class="cred-label">Location</span>
+        <span class="cred-value">Karachi, Pakistan</span>
+      </div>
+      <div class="about-credential">
+        <span class="cred-label">Focus Areas</span>
+        <span class="cred-value">L&D · Leadership · Capacity Building · Women's Empowerment</span>
+      </div>
+      <div class="about-credential">
+        <span class="cred-label">Development Work</span>
+        <span class="cred-value">Since age 13 · 10+ years</span>
+      </div>
+    </div>
+
+    <div class="about-right reveal">
+      <p>
+        My journey in the development sector started not in a boardroom, but as a 13-year-old who simply wanted to do something that mattered. That instinct — to show up, to build, to serve — has never left me.
+      </p>
+
+      <div class="highlight-text">
+        "I don't just teach content. I design experiences that help people discover what they're already capable of."
+      </div>
+
+      <p>
+        At university, I rose to the Presidency of The LEADING Foundation (TLF), leading over 200 welfare initiatives spanning school visits, orphanage and old age home visits, food and rashan drives, winter clothing campaigns, Qurbani drives, water well installations, and flood relief efforts — often as the youngest person in the room.
+      </p>
+      <p>
+        After graduating, I joined Elixir School as a Course Instructor before being offered the role of <strong>Learning & Development Manager at SHINE</strong> — a project of the Soorty Foundation — where I worked directly with Nargis Shahid Soorty. There, I led the design and delivery of flagship programs like the <em>Tabdeeli Bootcamp</em>, developed AI literacy and career readiness workshops, built out the SHINE Insights Hub, and created nutrition and women's empowerment resources tailored to the Pakistani context.
+      </p>
+      <p>
+        My work has taken me to Habib University, MITE, Iqra University, AIFD, Jinnah University, SSUET, KU, HOL, Shaahi, Soorty Denimkind, and more. Whatever the room, my goal is the same: leave people more capable, more confident, and more connected to their potential.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Offer</div>
+  <div class="divider"></div>
+  <h2 class="section-heading">Services &<br><em>Expertise</em></h2>
+  <p class="section-subtext">From one-off workshops to full curriculum design, I tailor every engagement to your people and your goals.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🎯</span>
+      <h3 class="service-name">Corporate Training & Soft Skills</h3>
+      <p class="service-desc">Leadership development, communication, personal branding, team dynamics, and career readiness — facilitated with energy and grounded in real-world application for professional environments.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🌱</span>
+      <h3 class="service-name">Capacity Building & NGO Programming</h3>
+      <p class="service-desc">Community-centered workshops, volunteer development, and program design for non-profits and social impact organisations. Built on over a decade of grassroots development experience.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">📐</span>
+      <h3 class="service-name">Curriculum & Learning Design</h3>
+      <p class="service-desc">End-to-end instructional design: learning objectives, session plans, participant workbooks, toolkits, and assessment frameworks — aligned to your audience's needs and organisational goals.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">💡</span>
+      <h3 class="service-name">Workshops & Bootcamps</h3>
+      <p class="service-desc">High-impact, interactive sessions on AI literacy, holistic development, self-reflection, confidence building, nutrition, and women's empowerment — adaptable for universities, corporates, and NGOs.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">✍️</span>
+      <h3 class="service-name">Content & Resource Development</h3>
+      <p class="service-desc">Educational guides, awareness campaigns, learning hub content, and research-backed toolkits. Written with clarity, cultural sensitivity, and engagement in mind.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🤝</span>
+      <h3 class="service-name">Program Management & Facilitation</h3>
+      <p class="service-desc">Coordinating with facilitators and stakeholders, managing community engagement, and supporting the full programme lifecycle from design to delivery to debrief.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE / PROJECTS -->
+<section id="projects">
+  <div class="section-label">Experience</div>
+  <div class="divider"></div>
+  <h2 class="section-heading">The work that<br><em>shaped me.</em></h2>
+  <p class="section-subtext">A timeline of roles, programmes, and moments that have defined my approach to learning and development.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-period">2023 — 2024</div>
+      <div class="timeline-role">Learning & Development Manager</div>
+      <div class="timeline-org">SHINE · A Project of the Soorty Foundation, Karachi</div>
+      <div class="timeline-body">
+        Led the design and delivery of educational, professional development, and community-building programmes for SHINE members. Designed and facilitated workshops on AI literacy, personal branding, career readiness, nutrition, and holistic development. Developed the SHINE Insights Hub, created the Tabdeeli Bootcamp, and produced research-backed toolkits and guides tailored to the Pakistani context. Worked directly with Nargis Shahid Soorty on strategy and programme direction, and coordinated with external facilitators and institutional partners.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Instructional Design</span>
+        <span class="tag">Facilitation</span>
+        <span class="tag">AI Literacy</span>
+        <span class="tag">Career Readiness</span>
+        <span class="tag">Women's Empowerment</span>
+        <span class="tag">Content Development</span>
+        <span class="tag">Tabdeeli Bootcamp</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2022 — 2023</div>
+      <div class="timeline-role">Course Instructor</div>
+      <div class="timeline-org">Elixir School, Karachi</div>
+      <div class="timeline-body">
+        Delivered structured courses to students, developing lesson plans, assessments, and learning materials while refining facilitation and classroom management skills. Laid the foundation for a professional career in education and training.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Teaching</span>
+        <span class="tag">Curriculum Development</span>
+        <span class="tag">Assessment Design</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2019 — 2022</div>
+      <div class="timeline-role">President</div>
+      <div class="timeline-org">The LEADING Foundation (TLF), Karachi</div>
+      <div class="timeline-body">
+        Elected President of one of Karachi's active welfare foundations while still an undergraduate — the youngest member to hold the role. Led and participated in over 200 welfare initiatives including school visits, orphanage and old age home visits, food and rashan drives, winter clothing drives, Qurbani drives, water pump/well installations, and flood relief efforts. Managed teams, coordinated logistics, and championed a culture of impact-driven volunteerism.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Leadership</span>
+        <span class="tag">Community Development</span>
+        <span class="tag">Welfare Programmes</span>
+        <span class="tag">Team Management</span>
+        <span class="tag">Flood Relief</span>
+        <span class="tag">Logistics</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Since age 13</div>
+      <div class="timeline-role">Volunteer & Community Worker</div>
+      <div class="timeline-org">Various Organisations, Karachi</div>
+      <div class="timeline-body">
+        A decade of consistent voluntary service across welfare, education, and community development — long before it became a profession. This foundation of service informs every training room I walk into.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Volunteering</span>
+        <span class="tag">Social Impact</span>
+        <span class="tag">Community Engagement</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="orgs-strip reveal">
+    <div class="orgs-label">Organisations I've Trained & Worked With</div>
+    <div class="orgs-list">
+      <span class="org-pill">Habib University</span>
+      <span class="org-pill">MITE University</span>
+      <span class="org-pill">Iqra University</span>
+      <span class="org-pill">AIFD</span>
+      <span class="org-pill">Jinnah University</span>
+      <span class="org-pill">SSUET</span>
+      <span class="org-pill">University of Karachi</span>
+      <span class="org-pill">HOL</span>
+      <span class="org-pill">Shaahi</span>
+      <span class="org-pill">Soorty Denimkind</span>
+      <span class="org-pill">Soorty Foundation</span>
+      <span class="org-pill">The LEADING Foundation</span>
+      <span class="org-pill">Elixir School</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Testimonials</div>
+  <div class="divider"></div>
+  <h2 class="section-heading">What people<br><em>say.</em></h2>
+  <p class="section-subtext">Voices from participants, colleagues, and collaborators across the work I've done.</p>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">Amna has a rare ability to make every participant feel seen and capable. Her workshops don't just inform — they genuinely shift how people think about themselves and their potential.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Workshop Participant</div>
+          <div class="author-role">SHINE Tabdeeli Bootcamp</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">Her energy in the room is infectious, but what stands out is the preparation behind it. Every session is thoughtfully structured, every activity purposeful. Truly professional.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">Faculty Member</div>
+          <div class="author-role">Partner University</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">When Amna leads a session, you leave with more than notes. You leave with clarity, confidence, and a clearer sense of direction. That's a gift not every trainer has.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">F</div>
+        <div>
+          <div class="author-name">Programme Attendee</div>
+          <div class="author-role">Career Readiness Workshop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonials-note reveal">
+    ✦ These testimonials reflect the spirit of feedback received. If you've worked with Amna and would like to share your experience, please reach out — she'd love to hear from you.
+  </div>
+</section>
+
+<!-- BLOG / INSIGHTS -->
+<section id="blog">
+  <div class="section-label">Insights</div>
+  <div class="divider"></div>
+  <h2 class="section-heading">Thoughts on<br><em>learning & growth.</em></h2>
+  <p class="section-subtext">Reflections, frameworks, and perspectives from the field — for trainers, facilitators, and lifelong learners.</p>
+
+  <div class="blog-grid">
+    <div class="blog-card reveal">
+      <div class="blog-card-image"><span class="blog-emoji">🤖</span></div>
+      <div class="blog-cat">AI & Education</div>
+      <h3 class="blog-title">Why AI Literacy Is Now a Basic Life Skill — Not Just for Tech People</h3>
+      <p class="blog-excerpt">We're past the point where understanding AI is optional. Here's how to make it accessible and non-intimidating in any learning room.</p>
+      <div class="blog-meta">Coming Soon · 6 min read</div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-card-image"><span class="blog-emoji">💬</span></div>
+      <div class="blog-cat">Facilitation</div>
+      <h3 class="blog-title">The Art of the Room: What Nobody Tells You About Facilitating Workshops</h3>
+      <p class="blog-excerpt">Preparation matters, but what happens in the room is where real learning lives. Lessons from hundreds of sessions across very different audiences.</p>
+      <div class="blog-meta">Coming Soon · 8 min read</div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-card-image"><span class="blog-emoji">🌿</span></div>
+      <div class="blog-cat">Women & Development</div>
+      <h3 class="blog-title">Designing for Women: What Holistic Development Actually Means in Practice</h3>
+      <p class="blog-excerpt">Beyond career coaching — a reflection on what it takes to build programming that genuinely supports women's growth in the Pakistani context.</p>
+      <div class="blog-meta">Coming Soon · 7 min read</div>
+    </div>
+  </div>
+
+  <div class="blog-cta reveal">
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:20px;">Articles and insights launching soon. Subscribe to be notified.</p>
+    <a href="#contact" class="btn-primary">Stay in the Loop</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="divider"></div>
+  <h2 class="section-heading">Let's build<br><em>something together.</em></h2>
+  <p class="contact-intro">Whether you're looking for a trainer, a collaborator, or a conversation — I'd love to hear from you. Based in Karachi and available for in-person and remote engagements.</p>
+
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-item-icon">📍</div>
+      <div class="contact-item-label">Location</div>
+      <div class="contact-item-value">Karachi, Pakistan</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-icon">✉️</div>
+      <div class="contact-item-label">Email</div>
+      <a href="mailto:your@email.com" class="contact-item-value">your@email.com</a>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-icon">💼</div>
+      <div class="contact-item-label">LinkedIn</div>
+      <a href="#" class="contact-item-value">linkedin.com/in/amna</a>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" type="text" placeholder="Jane Smith">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Email</label>
+        <input class="form-input" type="email" placeholder="jane@org.com">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Subject</label>
+      <input class="form-input" type="text" placeholder="Workshop enquiry / Collaboration / Other">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Message</label>
+      <textarea class="form-textarea" placeholder="Tell me about your project, your team, or what you're hoping to achieve..."></textarea>
+    </div>
+    <button class="form-submit" onclick="alert('Thank you for your message! This form will be connected to your email. For now, please reach out directly.')">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Amna Rashid Usmani</span>
+  <span class="footer-copy">© 2025 · Karachi, Pakistan · All rights reserved</span>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const toggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+  // Stagger timeline items
+  document.querySelectorAll('.timeline-item').forEach((item, i) => {
+    item.style.transitionDelay = `${i * 0.1}s`;
+  });
+</script>
+
+</body>
+</html>
